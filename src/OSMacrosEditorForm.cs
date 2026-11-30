@@ -48,9 +48,6 @@ namespace RD_AAOW
 		private void LocalizeForm ()
 			{
 			// Локализация
-			/*OFDialog. Title = RDLocale.GetText ("OFDialogTitle");
-			SFDialog. Title = RDLocale.GetText ("SFDialogTitle");
-			FDialog. Title = RDLocale.GetText ("FDialogTitle");*/
 			OFDialog.Filter = string.Format (RDLocale.GetText ("OFDialogFilter"),
 				MacroCommand.MacroExtension);
 			SFDialog.Filter = string.Format (RDLocale.GetText ("SFDialogFilter"), MacroCommand.MacroExtension);
@@ -163,64 +160,6 @@ namespace RD_AAOW
 					OFDialog.FileName));
 				return;
 				}
-			/*// Загрузка
-			FileStream FS;
-			try
-				{
-				FS = new FileStream (OFDialog.FileName, FileMode.Open);
-				}
-			catch
-				{
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
-					string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_LoadFailure_Fmt),
-					OFDialog.FileName));
-				return;
-				}
-
-			StreamReader SR = new StreamReader (FS, RDGenerics.GetEncoding (RDEncodings.CP1251));
-			
-			// Контроль версии
-			RDFormatSignatures version;
-			string s = SR.ReadLine ();
-			try
-				{
-				version = (RDFormatSignatures)UInt16.Parse (s);
-				}
-			catch
-				{
-				version = RDFormatSignatures.OSMv2;
-				}
-
-			bool firstLineIsntVersion = false;
-			switch (version)
-				{
-				case RDFormatSignatures.OSMv3:
-					break;
-
-				case RDFormatSignatures.OSMv2:
-				default:
-					firstLineIsntVersion = true;
-					break;
-				}
-
-			// Чтение
-			commands.Clear ();
-
-			while (!SR.EndOfStream)
-				{
-				if (!firstLineIsntVersion)
-					s = SR.ReadLine ();
-				firstLineIsntVersion = false;
-
-				MacroCommand cmd = MacroCommand.BuildMacroCommand (s);
-				if (cmd != null)
-					commands.Add (cmd);
-				}
-
-			// Завершено
-			SR.Close ();
-			FS.Close ();
-			*/
 
 			commands.Clear ();
 			commands.AddRange (cmds);
@@ -235,31 +174,6 @@ namespace RD_AAOW
 
 		private void SFDialog_FileOk (object sender, CancelEventArgs e)
 			{
-			/*// Инициализация
-			FileStream FS;
-			try
-				{
-				FS = new FileStream (SFDialog.FileName, FileMode.Create);
-				}
-			catch
-				{
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
-					string.Format (RDLocale.GetDefaultText (RDLDefaultTexts.Message_SaveFailure_Fmt),
-					SFDialog.FileName));
-				return;
-				}
-			StreamWriter SW = new StreamWriter (FS, RDGenerics.GetEncoding (RDEncodings.CP1251));
-
-			// Запись
-			SW.WriteLine ((UInt16)RDFormatSignatures.OSMActual);
-			SW.WriteLine (MacroCommand.CommandsQuantityAlias + " " + commands.Count.ToString ());
-
-			for (int i = 0; i < commands.Count; i++)
-				SW.WriteLine (commands[i].MacroFileCommandPresentation);
-
-			// Завершение
-			SW.Close ();
-			FS.Close ();*/
 			if (!MacroCommand.SaveMacroFile (SFDialog.FileName, commands.ToArray ()))
 				{
 				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText,
